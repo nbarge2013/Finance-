@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Άρθρα - Οικονομικά με τον Νίκο</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
+  header { background:#2c3e50; color:white; padding:20px; text-align:center; }
+  nav { background:#34495e; padding:10px; text-align:center; }
+  nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+  main { display:flex; flex-wrap:wrap; max-width:1200px; margin:auto; padding:20px; }
+  article { background:white; padding:20px; margin:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); flex:1 1 65%; }
+  aside { background:white; padding:20px; margin:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); flex:1 1 30%; height:max-content; }
+  footer { text-align:center; padding:20px; background:#2c3e50; color:white; margin-top:20px; }
+  h2 { color:#2c3e50; }
+  .post-preview { margin-bottom:20px; border-bottom:1px solid #ddd; padding-bottom:10px; }
+  .post-preview h3 { margin:0; }
+  .categories { margin-bottom:20px; }
+  .categories button { background:#3498db; color:white; border:none; border-radius:5px; padding:5px 10px; margin:5px 2px; cursor:pointer; }
+  .categories button:hover { background:#2980b9; }
+  .pagination { text-align:center; margin-top:20px; }
+  .pagination button { margin:0 5px; padding:8px 12px; border:none; border-radius:5px; background:#2c3e50; color:white; cursor:pointer; }
+  .pagination button:hover { background:#34495e; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Οικονομικά με τον Νίκο</h1>
+</header>
+
+<nav>
+  <a href="index.html">Αρχική</a>
+  <a href="articles.html">Άρθρα</a>
+  <a href="analysis.html">Ανάλυση</a>
+  <a href="about.html">Σχετικά</a>
+  <a href="contact.html">Επικοινωνία</a>
+</nav>
+
+<main>
+  <article>
+    <h2>Άρθρα</h2>
+
+    <!-- Κατηγορίες -->
+    <div class="categories">
+      <button onclick="filterPosts('all')">Όλα</button>
+      <button onclick="filterPosts('investments')">Επενδύσεις</button>
+      <button onclick="filterPosts('budgeting')">Προϋπολογισμός</button>
+      <button onclick="filterPosts('markets')">Αγορές</button>
+    </div>
+
+    <!-- Προεπισκόπηση Άρθρων -->
+    <div id="posts">
+      <div class="post-preview" data-category="investments">
+        <h3>Πώς να επενδύσεις με ασφάλεια</h3>
+        <p>Μάθετε τα βασικά για ασφαλείς επενδύσεις και διαχείριση κινδύνου...</p>
+      </div>
+      <div class="post-preview" data-category="budgeting">
+        <h3>Οικονομικός προϋπολογισμός 2025</h3>
+        <p>Στρατηγικές για να διαχειριστείτε τα έξοδα και να αποταμιεύσετε...</p>
+      </div>
+      <div class="post-preview" data-category="markets">
+        <h3>Ανάλυση χρηματιστηρίου</h3>
+        <p>Ανασκόπηση των τελευταίων τάσεων στο χρηματιστήριο και tips για traders...</p>
+      </div>
+      <div class="post-preview" data-category="investments">
+        <h3>ETF και Αμοιβαία Κεφάλαια</h3>
+        <p>Συγκριτική ανάλυση και πώς να επιλέξετε το κατάλληλο για εσάς...</p>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button>&laquo; Προηγούμενη</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>Επόμενη &raquo;</button>
+    </div>
+
+  </article>
+
+  <aside>
+    <h2>Δημοφιλή Άρθρα</h2>
+    <ul>
+      <li><a href="#">Πώς να επενδύσεις με ασφάλεια</a></li>
+      <li><a href="#">Οικονομικός προϋπολογισμός 2025</a></li>
+      <li><a href="#">Ανάλυση χρηματιστηρίου</a></li>
+    </ul>
+  </aside>
+</main>
+
+<footer>
+  &copy; 2025 Οικονομικά με τον Νίκο
+</footer>
+
+<script>
+function filterPosts(category) {
+  const posts = document.querySelectorAll('.post-preview');
+  posts.forEach(post => {
+    if(category === 'all' || post.dataset.category === category) {
+      post.style.display = 'block';
+    } else {
+      post.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>

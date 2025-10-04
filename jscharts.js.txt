@@ -1,0 +1,79 @@
+// Γραμμικό διάγραμμα μετοχών
+const lineCtx = document.getElementById('lineChart')?.getContext('2d');
+if(lineCtx) {
+  new Chart(lineCtx, {
+    type: 'line',
+    data: {
+      labels: ['Ιαν','Φεβ','Μαρ','Απρ','Μαι','Ιουν'],
+      datasets: [{
+        label: 'Αξία Μετοχής (€)',
+        data: [120,125,130,128,135,140],
+        borderColor: 'rgba(46,204,113,1)',
+        backgroundColor: 'rgba(46,204,113,0.2)',
+        fill: true,
+        tension:0.3
+      }]
+    },
+    options: { responsive:true }
+  });
+}
+
+// Διάγραμμα ράβδων για δείκτες
+const barCtx = document.getElementById('barChart')?.getContext('2d');
+if(barCtx){
+  new Chart(barCtx, {
+    type:'bar',
+    data:{
+      labels:['Dow Jones','NASDAQ','FTSE 100','DAX','Nikkei'],
+      datasets:[{
+        label:'Δείκτης Τιμής',
+        data:[33000,14000,7000,15000,28000],
+        backgroundColor:[
+          'rgba(52,152,219,0.7)',
+          'rgba(231,76,60,0.7)',
+          'rgba(155,89,182,0.7)',
+          'rgba(241,196,15,0.7)',
+          'rgba(26,188,156,0.7)'
+        ],
+        borderColor:[
+          'rgba(52,152,219,1)',
+          'rgba(231,76,60,1)',
+          'rgba(155,89,182,1)',
+          'rgba(241,196,15,1)',
+          'rgba(26,188,156,1)'
+        ],
+        borderWidth:1
+      }]
+    },
+    options:{responsive:true, scales:{y:{beginAtZero:true}}}
+  });
+}
+
+// Διάγραμμα πίτας για κατανομή επενδύσεων
+const pieCtx = document.getElementById('pieChart')?.getContext('2d');
+if(pieCtx){
+  new Chart(pieCtx, {
+    type:'pie',
+    data:{
+      labels:['Μετοχές','Ομόλογα','Ακίνητα','Μετρητά'],
+      datasets:[{
+        data:[50,20,20,10],
+        backgroundColor:[
+          'rgba(46,204,113,0.7)',
+          'rgba(52,152,219,0.7)',
+          'rgba(231,76,60,0.7)',
+          'rgba(241,196,15,0.7)'
+        ]
+      }]
+    },
+    options:{responsive:true}
+  });
+}
+
+// Φιλτράρισμα άρθρων στη σελίδα articles.html
+function filterPosts(category){
+  const posts = document.querySelectorAll('.post-preview');
+  posts.forEach(post=>{
+    post.style.display = (category==='all'||post.dataset.category===category)?'block':'none';
+  });
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Οικονομικά με τον Νίκο</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
+  header { background:#2c3e50; color:white; padding:20px; text-align:center; }
+  nav { background:#34495e; padding:10px; text-align:center; }
+  nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+  main { display:flex; flex-wrap:wrap; max-width:1200px; margin:auto; padding:20px; }
+  article { background:white; padding:20px; margin:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); flex:1 1 65%; }
+  aside { background:white; padding:20px; margin:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); flex:1 1 30%; height:max-content; }
+  footer { text-align:center; padding:20px; background:#2c3e50; color:white; margin-top:20px; }
+  h2 { color:#2c3e50; }
+  button { background:#2c3e50; color:white; padding:10px 15px; border:none; border-radius:5px; cursor:pointer; }
+  button:hover { background:#34495e; }
+  input[type="email"] { padding:10px; width:70%; margin-right:5px; border-radius:5px; border:1px solid #ccc; }
+  canvas { max-width:100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Οικονομικά με τον Νίκο</h1>
+</header>
+
+<nav>
+  <a href="#">Αρχική</a>
+  <a href="#">Άρθρα</a>
+  <a href="#">Ανάλυση</a>
+  <a href="#">Σχετικά</a>
+  <a href="#">Επικοινωνία</a>
+</nav>
+
+<main>
+  <article>
+    <h2>Καλωσόρισμα</h2>
+    <p>Καλωσήρθατε στο νέο site για οικονομικά! Εδώ θα βρίσκετε άρθρα, ανάλυση αγορών και χρήσιμες συμβουλές για επενδύσεις και προσωπικά οικονομικά.</p>
+
+    <h2>Δείγμα Γραφήματος</h2>
+    <canvas id="stockChart"></canvas>
+  </article>
+
+  <aside>
+    <h2>Δημοφιλή Άρθρα</h2>
+    <ul>
+      <li><a href="#">Πώς να επενδύσεις με ασφάλεια</a></li>
+      <li><a href="#">Οικονομικός προϋπολογισμός 2025</a></li>
+      <li><a href="#">Ανάλυση χρηματιστηρίου</a></li>
+    </ul>
+
+    <h2>Εγγραφή στο Newsletter</h2>
+    <form>
+      <input type="email" placeholder="Email σας" required>
+      <button type="submit">Εγγραφή</button>
+    </form>
+  </aside>
+</main>
+
+<footer>
+  &copy; 2025 Οικονομικά με τον Νίκο
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('stockChart').getContext('2d');
+const stockChart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μαι', 'Ιουν'],
+    datasets: [{
+      label: 'Αξία Μετοχής (€)',
+      data: [120, 125, 130, 128, 135, 140],
+      borderColor: 'rgba(46, 204, 113, 1)',
+      backgroundColor: 'rgba(46, 204, 113, 0.2)',
+      fill: true,
+      tension: 0.3
+    }]
+  },
+  options: { responsive: true }
+});
+</script>
+
+</body>
+</html>
